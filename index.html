@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Security Awareness Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 400px;
+            background: white;
+            box-shadow: 0 0 10px gray;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .chat-box {
+            height: 350px;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .user, .bot {
+            margin: 10px 0;
+        }
+
+        .user {
+            text-align: right;
+            color: blue;
+        }
+
+        .bot {
+            text-align: left;
+            color: green;
+        }
+
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #ccc;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        .chat-input button {
+            padding: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .chat-input button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        🤖 Cyber Security Awareness Bot
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="bot">Hello! Ask me about phishing, malware, password safety, or cyber attacks.</div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your question...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    function sendMessage() {
+        let input = document.getElementById("userInput").value.toLowerCase();
+        let chatBox = document.getElementById("chatBox");
+
+        if (input.trim() === "") return;
+
+        chatBox.innerHTML += "<div class='user'>" + input + "</div>";
+
+        let response = "Sorry, I don't understand. Try asking about phishing, malware, password, or firewall.";
+
+        if (input.includes("phishing")) {
+            response = "Phishing is a cyber attack where attackers trick users into revealing sensitive information through fake emails or websites.";
+        }
+        else if (input.includes("malware")) {
+            response = "Malware is malicious software such as viruses, worms, or ransomware designed to damage or steal data.";
+        }
+        else if (input.includes("password")) {
+            response = "Use strong passwords with at least 8 characters, including uppercase, lowercase, numbers, and symbols.";
+        }
+        else if (input.includes("firewall")) {
+            response = "A firewall monitors and controls incoming and outgoing network traffic to protect systems from unauthorized access.";
+        }
+        else if (input.includes("cyber attack")) {
+            response = "A cyber attack is an attempt to damage, disrupt, or gain unauthorized access to computer systems or networks.";
+        }
+
+        setTimeout(function() {
+            chatBox.innerHTML += "<div class='bot'>" + response + "</div>";
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }, 500);
+
+        document.getElementById("userInput").value = "";
+    }
+</script>
+
+</body>
+</html>
